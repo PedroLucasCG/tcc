@@ -65,34 +65,25 @@
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsection}{\numberline {3.3}LINGUAGEM DE PROGRAMAÇÃO: \textit {KOTLIN}}{10}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.2.1}LINGUAGEM DE PROGRAMAÇÃO: \textit {KOTLIN}}{10}{subsubsection.3.2.1}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsection}{\numberline {3.4}LINGUAGEM DE PROGRAMAÇÃO: JAVA}{11}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.2.2}LINGUAGEM DE PROGRAMAÇÃO: JAVA}{11}{subsubsection.3.2.2}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsection}{\numberline {3.5}MODELO CLIENTE-SERVIDOR}{11}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.3}MODELO CLIENTE-SERVIDOR}{11}{subsection.3.3}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsubsection}{\numberline {3.5.1}REDES \textit {PEER-TO-PEER}}{12}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.3.1}REDES \textit {PEER-TO-PEER}}{12}{subsubsection.3.3.1}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsection}{\numberline {3.6}SISTEMAS \textit {OFFLINE-FIRST}}{12}{subsection.3.6}%
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\contentsline {subsubsection}{\numberline {3.6.1}COMUNICAÇÃO ASSÍNCRONA E SEUS DESAFIOS}{13}{subsubsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.4}SISTEMAS \textit {OFFLINE-FIRST}}{12}{subsection.3.4}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
@@ -101,9 +92,18 @@
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
+\contentsline {subsection}{\numberline {3.5}COMUNICAÇÃO ASSÍNCRONA E SEUS DESAFIOS}{13}{subsection.3.5}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsubsection}{\numberline {3.6.2}ESTRATÉGIA DE SINCRONIZAÇÃO: \textit {CRDT}}{15}{subsubsection.3.6.2}%
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\contentsline {subsection}{\numberline {3.6}ESTRATÉGIA DE SINCRONIZAÇÃO: \textit {CRDT}}{15}{subsection.3.6}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
@@ -132,25 +132,30 @@
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsection}{\numberline {3.9}BANCO DE DADOS: \textit {ROOM}}{17}{subsection.3.9}%
+\contentsline {subsection}{\numberline {3.9}BANCO DE DADOS: \textit {ROOM}}{18}{subsection.3.9}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsection}{\numberline {3.10}AMBIENTE DE TESTES: \textit {DOCKER}}{18}{subsection.3.10}%
+\contentsline {subsection}{\numberline {3.10}AMBIENTE DE TESTES: \textit {DOCKER}}{19}{subsection.3.10}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {subsection}{\numberline {3.11}TRABALHOS RELACIONADOS}{18}{subsection.3.11}%
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
-\babel@toc {brazil}{}\relax 
+\contentsline {subsection}{\numberline {3.11}TRABALHOS RELACIONADOS}{19}{subsection.3.11}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\contentsline {section}{\numberline {4}DISCUSSÃO}{20}{section.4}%
+\contentsline {subsection}{\numberline {4.1}SOBRE O AMBIENTE DE TESTES}{20}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}IMPLEMENTAÇÃO NA CAMADA DE APLICAÇÃO}{22}{subsubsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.2}COMPLEXIDADE DE IMPLEMENTAÇÃO POR ESTRATÉGIA DE SINCRONIZAÇÃO}{23}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}RESOLUÇÃO DE CONFLITO E PRESERVAÇÃO DE EDIÇÃO}{23}{subsection.4.3}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 

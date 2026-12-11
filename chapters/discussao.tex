@@ -1,0 +1,57 @@
+\section{DISCUSSÃO}
+
+A discussão desse trabalho vem da análise dos dados a partir dos pontos observados na metodologia. Com o uso de gráficos e tabelas para ajudar nas visualizações na ordem de entrega das menssagens e demais aspectos que são analisados.
+
+\subsection{SOBRE O AMBIENTE DE TESTES}
+
+Para a realização desse trabalho foi construído um ambiente de testes para observar as estratégias de sincronização funcionando com mais facilidade. Desse modo, essa seção explica as especificidades e obstrações adotadas para essa construção.
+
+O \en{middleware} possui dois contextos de funcionamento: \en{DOCKER} e \en{MOBILE}. Isso é refletido no código por uma fábrica que incia o programa a partir do contexto especificado. Além disso, a interface do \en{middleware} expõe o método para iniciar o teste; os testes nesse projeto são arquivos de cenário que possuem um roteiro de qual \en{peer} vai enviar as mensagens, quais mensagens serão enviadas e em qual momento. Esses testes só podem ser utilizados pelo contexto do \en{DOCKER}, isso se dá pois não é possível ter um ambiente controlado com pares especificados sem usar os conteires da ferramenta \en{Docker}.
+
+Com os testes programados dentro de um cenário, pode-se então verificar métodos de análise e nesse contexto foi construído uma planilha que possibilita a visualização de das mensagens enviadas pelos pares em um gráfico onde o eixo vertical são os pares e o horizontal o tempo em milisegundos. A transmissão dessas mensagens ocorrem de forma centralizadas, isso é: os containeres possuem a interface de rede da ferramenta \en{Docker}, mas também se comunicam com uma \en{API} por \en{WebSocket} que recebe todas as mensagens de trasmissão e recebimento de dados e repassa para a planilha. Assim, durante a execução dos testes é possível verificar a ordem de saída e chegada de mensagens em tempo real.
+
+O contexto \en{MOBILE} é o contexto que incia a aplicação para ela usar os recursos disponíveis nos dispositivos móveis, como o \en{Bluetooth} e a interface de rede 4G/5G/6G. Outro aspecto importante para o desenvolvimento da aplicação é o estilo no qual foi construída. Pensando o \en{middleware} como reutilizável foi adotada arquitetura hexagonal, onde é usado interfaces para que partes do código (repositorios, aplicação e dominío) estejam isoladas e possam ser substituídas. Desse modo, o \en{middleware} expõe a interface para publicar mensagens na rede e também um método para lê-las.
+
+Sobre as especificidades da publicação das mensagens na rede, descoberta de pares e sincronização entre pares em casos de particionamento de rede. Todas as transmissões de mensagens feitas na rede são realizadas através de \en{broadcast}, ou seja, as mensagens são públicas e todos conectados a rede podem visualizar elas. A descoberta de pares usa essa propriedade para mandar um mensagem de "\en{HELLO}" para anunciar sua chegada na rede para os outros membros da rede que estão conectados. As mesagens anúncio de conexão a rede recebida inciam um processo onde cada par mantém uma lista de \en{peers} conectados a rede.
+
+Para a publicação de mensagens, elas são transmitidas para todos os pares e então registradas internamente como recebidas em um recorde de transação, estrutura de dados usada pelo \en{middleware} que expõe métodos para realizar diversas operações. As estrategias de sincronização enviam diversos tipos de dados, logo é necessário uma interface para padronizar a serialização e a desserialização dos dados sendo transmitidos pela rede. É importante notar aqui que os dados transmitidos estão sendo feitos em texto simples; para evitar problemas de compatibilidade foi adotada uma postura de usar apenas os recursos do próprio \en{Java} para a produção desse sistema. 
+
+Para a sincronização de mensagens em casos de partição de rede, cenário chave desse projeto, foi adotada uma postura de envio de mensagens em \en{batch}, ou seja, quando um par é reconectado a rede com os demais membros é feita uma retrasmissão de mensagens que visa trazer todos os pares a um estado determinista. Este método está ineficiente, do modo como foi implementado aqui, pois o reenvio é feito de todas as mensagens sem nenhuma consideração de um estado coeso anterior.
+
+\subsubsection{IMPLEMENTAÇÃO NA CAMADA DE APLICAÇÃO}
+
+A implementação sendo focada na camada de aplicação foi devido a uma separação notada no momento de implementação do código especifico da camada de transporte, onde a complexidade se provou desnecessária para o estudo realizado neste texto. Onde pode-se notar detalhes como estratégias de \en{pull} e \en{push} para recuperação de mensagens em casos de desconexão de rede, meios de trasmissão que se assimilam a novas formas de sincronização, como é o caso da método pandêmico. Com essa camada de complexidade descoberta foi necessária então essa classificação entre estratégias que lidam com a camada de transporte e de aplicação do modelo \en{OSI}.
+
+É notável que foi implementado aspectos da camada de transporte neste trabalho, no entanto, essas implementações não são atreladas a interface principal do mecanismo de sincronização e estão presentes para possibilitar a transmissão de mensagens pela rede em ambos os contextos. Se este trabalho visasse também esse contexto da camada de transporte pderíamos estar discutido estratégias de sincronização que habitam nessa camada.
+
+\subsection{COMPLEXIDADE DE IMPLEMENTAÇÃO POR ESTRATÉGIA DE SINCRONIZAÇÃO}
+
+A complexidade de implementação das estratégias de sinconização é medida pela quantidade de código necessário e pelos componentes necessáros para que o funcionameto de cada implementação, desse modo foram escolhidas as métricas: quantidade de linhas especificas necessárias por cada estratégia, estruturas de sincronização de estado e complexidade nos métodos de resolução de conflitos. Desse modo, observe a Tabela \ref{tab:complexidade-estrategias}:
+
+\begin{table}[htbp]
+    \centering
+    \caption{Complexidade de implementação das estratégias de sincronização}
+    \label{tab:complexidade-estrategias}
+    \begin{tabularx}{\linewidth}{@{}l r c X@{}}
+        \toprule
+        Estratégia &
+        \shortstack{Linhas\\de código} &
+        \shortstack{Estruturas de\\sincronização} &
+        Complexidade da resolução de conflitos \\
+        \midrule
+        LWW               & 142 & 0 & Baixa \\
+        Vetores de versão & 259 & 1 & Variável \\
+        CRDT              & 523 & 5 & Alta \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+É notável pela tabela que as estratégias seguem a seguinte ordem de complexidade média: \en{LWW}, vetores de versão e \en{CRDT}, tendo que \en{LWW} é a mais complexa e \en{CRDT} mais complexa. O termo estrutura de sincronização se referem às estruturas únicas que cada estratégia precisa para funcionar, essas estruturas se encaixam no dominío. Há outras estruturas como os serviços de aplicação e o resolvedor de conflito que são comuns a todas estratégias.
+
+A complexidade da resolução de conflito variável dos vetores de versão é tida como tal pois essa estratégia de sincronização não especifica nenhuma forma de resolução de conflito, logo é possível implementar qualquer forma de resolução de conflito, visto que os vetores de versão se propõem a encontrar casos de concorrência de versões. Nessa mesma situação a \en{LWW} não se propõe a identificar conflitos, seria mais interessante classificá-la como um método de resolução de conflito apenas. No \en{middleware} implementado o método utilizado para resolução de conflito de vetores de versão foi uma implementação análoga a \en{LWW}.
+
+A \en{CRDT} é a mais complexa, porém ela inclui resolução de conflitos especificos dela mesma, logo a quantidade de estruturas de sincronização mais elevada. Além de utilizar prática de \en{SEC} além da resolução de conflito especficadas pelas própria estratégia.
+
+\subsection{RESOLUÇÃO DE CONFLITO E PRESERVAÇÃO DE EDIÇÃO}
+
+
