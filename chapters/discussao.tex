@@ -72,17 +72,69 @@ Na Tabela \ref{tab:cenario-sincronizacao} consta o roteiro do cenário para o en
     \begin{tabular}{c c l c c}
         \hline
         \textbf{Tempo (ms)} & \textbf{Peer} & \textbf{UUID} 
-        & \textbf{Valor} & \textbf{Exclusão} \\
+        & \textbf{Valor} \\
         \hline
-        5000  & peer-a & 550e8400-e29b-41d4-a716-446655440000 & m & false \\
-        5000  & peer-c & 550e8400-e29b-41d4-a716-446655440000 & s & false \\
-        10000 & peer-b & 550e8400-e29b-41d4-a716-446655440000 & u & false \\
-        20000 & peer-a & 550e8400-e29b-41d4-a716-446655440000 & i & false \\
-        20000 & peer-b & 550e8400-e29b-41d4-a716-446655440000 & c & false \\
-        25000 & peer-c & 550e8400-e29b-41d4-a716-446655440000 & a & true  \\
+        5000  & peer-a & 550e8400-e29b-41d4-a716-446655440000 & m \\
+        5000  & peer-c & 550e8400-e29b-41d4-a716-446655440000 & s \\
+        10000 & peer-b & 550e8400-e29b-41d4-a716-446655440000 & u \\
+        20000 & peer-a & 550e8400-e29b-41d4-a716-446655440000 & i \\
+        20000 & peer-b & 550e8400-e29b-41d4-a716-446655440000 & c \\
+        25000 & peer-c & 550e8400-e29b-41d4-a716-446655440000 & a \\
         \hline
     \end{tabular}
 
     \vspace{0.2cm}
     \footnotesize Fonte: Elaborado pelo autor.
 \end{table}
+
+Com o conflito notado na atualização no instante 5000 ms, pode-se observar como a estratégia consegue tratar a resolução de conflito. Na Tabela \ref{tab:eventos-sincronizacao} consta os eventos disparados entre 5000 ms e 6000 ms no momento em que foram registrados na planilha. Como é possível notar, os valores dos envios não são 5000 ms exatamente como consta na tabela, isso é porque entre o momento de disparo dos eventos pelo módulo de execução de cenários de testes e o recebimento do evento pela planilha existe um intervalo de tempo. No entanto, isso não significa que não haja conflito.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eventos de sincronização entre os pares}
+    \label{tab:eventos-sincronizacao}
+
+    \begin{tabular}{r l c l}
+        \toprule
+        Tempo (ms) & Peer & Estado & Evento \\
+        \midrule
+        5600 & peer-a & m  & Envio \\
+        5605 & peer-e & m  & Recebimento \\
+        5605 & peer-c & m  & Recebimento \\
+        5777 & peer-c & ms & Envio \\
+        5779 & peer-e & ms & Recebimento \\
+        5781 & peer-a & m  & Recebimento \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+Como é possível notar, o estado com o valor "m" foi transmitidos para os membros da rede \en{peer-c} e \en{peer-e}; porém o estado com valor "s" não foi repassado. Para analisar melhor nota-se o seguinte psudo código que representa o método de resolução de conflito implementado por \en{LWW}.
+
+\begin{algorithm}[htbp]
+    \caption{Resolução de conflitos utilizando Last-Write-Wins}
+    \label{alg:lww-conflict-resolver}
+    \begin{algorithmic}[1]
+        \Require Registro local $L$, registro recebido $R$
+        \Ensure Registro resultante da resolução de conflitos
+
+        \If{$R.timestamp > L.timestamp$}
+            \State \Return $R$
+        \EndIf
+
+        \If{$R.timestamp < L.timestamp$}
+            \State \Return $L$
+        \EndIf
+
+        \If{$R.nodeId > L.nodeId$}
+            \State \Return $R$
+        \EndIf
+
+        \State \Return $L$
+    \end{algorithmic}
+
+    \vspace{0.2cm}
+    {\centering\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{algorithm}

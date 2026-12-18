@@ -8,6 +8,8 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{parskip}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage{indentfirst} 
 \usepackage{csquotes}
 \usepackage{enumitem}
@@ -22,6 +24,16 @@
 \DeclareLanguageMapping{brazil}{brazilian-abnt}
 
 \addbibresource{bibtex/refs.bib}
+
+% Traduzindo estrutura dos psudo-códigos para português
+\floatname{algorithm}{Algoritmo}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Saída:}}
+\algrenewcommand\algorithmicif{\textbf{se}}
+\algrenewcommand\algorithmicthen{\textbf{então}}
+\algrenewcommand\algorithmicelse{\textbf{senão}}
+\algrenewcommand\algorithmicend{\textbf{fim}}
+\algrenewcommand\algorithmicreturn{\textbf{retorne}}
 
 % Definindo margens e espaçamento
 \usepackage[a4paper, top=3cm, left=3cm, right=2cm, bottom=2cm]{geometry}
