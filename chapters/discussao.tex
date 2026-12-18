@@ -32,6 +32,7 @@ A complexidade de implementação das estratégias de sinconização é medida p
     \centering
     \caption{Complexidade de implementação das estratégias de sincronização}
     \label{tab:complexidade-estrategias}
+
     \begin{tabularx}{\linewidth}{@{}l r c X@{}}
         \toprule
         Estratégia &
@@ -44,6 +45,9 @@ A complexidade de implementação das estratégias de sinconização é medida p
         CRDT              & 523 & 5 & Alta \\
         \bottomrule
     \end{tabularx}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
 \end{table}
 
 É notável pela tabela que as estratégias seguem a seguinte ordem de complexidade média: \en{LWW}, vetores de versão e \en{CRDT}, tendo que \en{LWW} é a mais complexa e \en{CRDT} mais complexa. O termo estrutura de sincronização se referem às estruturas únicas que cada estratégia precisa para funcionar, essas estruturas se encaixam no dominío. Há outras estruturas como os serviços de aplicação e o resolvedor de conflito que são comuns a todas estratégias.
@@ -54,4 +58,31 @@ A \en{CRDT} é a mais complexa, porém ela inclui resolução de conflitos espec
 
 \subsection{RESOLUÇÃO DE CONFLITO E PRESERVAÇÃO DE EDIÇÃO}
 
+Para estratégias de sincronização de dados é necessário notar as especificidades de resolução de conflito e a preservação de edição para poder qualificar as estratégias entre si. Desse modo, esta seção segue descrevendo essas duas características para cada uma das três estratégias aqui estudadas. Para essa análise vai constar um roteiro de testes para análise tanto genérica das estratégias quanto para cenários exclusivos de cada contexto.
 
+\subsubsection{\en{LWW}}
+
+Na Tabela \ref{tab:cenario-sincronizacao} consta o roteiro do cenário para o envio de mensagens. Onde podemos notar um cenário de concorrência para entre \en{peer-a} e \en{peer-c}, ambos alteram o mesmo registro (identificado pelo \en{UUID}) no mesmo instante.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Cenário de teste de sincronização de dados}
+    \label{tab:cenario-sincronizacao}
+    \small
+    \begin{tabular}{c c l c c}
+        \hline
+        \textbf{Tempo (ms)} & \textbf{Peer} & \textbf{UUID} 
+        & \textbf{Valor} & \textbf{Exclusão} \\
+        \hline
+        5000  & peer-a & 550e8400-e29b-41d4-a716-446655440000 & m & false \\
+        5000  & peer-c & 550e8400-e29b-41d4-a716-446655440000 & s & false \\
+        10000 & peer-b & 550e8400-e29b-41d4-a716-446655440000 & u & false \\
+        20000 & peer-a & 550e8400-e29b-41d4-a716-446655440000 & i & false \\
+        20000 & peer-b & 550e8400-e29b-41d4-a716-446655440000 & c & false \\
+        25000 & peer-c & 550e8400-e29b-41d4-a716-446655440000 & a & true  \\
+        \hline
+    \end{tabular}
+
+    \vspace{0.2cm}
+    \footnotesize Fonte: Elaborado pelo autor.
+\end{table}

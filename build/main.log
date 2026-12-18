@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.12.3)  11 DEC 2026 16:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.12.3)  18 DEC 2026 12:11
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -709,7 +709,7 @@ Package biblatex Info: Reference segment=0 on input line 57.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 (./titlepage.tex
-<./images/coat_of_armas.png, id=120, 513.92pt x 516.93124pt>
+<./images/coat_of_armas.png, id=124, 513.92pt x 516.93124pt>
 File: ./images/coat_of_armas.png Graphic file (type png)
 <use ./images/coat_of_armas.png>
 Package pdftex.def Info: ./images/coat_of_armas.png  used on input line 3.
@@ -786,29 +786,29 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has b
 <to be read again> 
                    \relax 
 l.23     \end{enumerate}
-                         [1] [2]) (./sections/sumario.tex (build/main.toc)
+                         [1] [2]) (./sections/sumario.tex (build/main.toc
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.159 ...1}\textit {LWW}}{24}{subsubsection.4.3.1}
+                                                  % [1
+
+])
 \tf@toc=\write8
 \openout8 = `main.toc'.
 
 
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.6 \end{titlepage}
-                    [1
-
-]
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l.6 \end{titlepage}
                     [2]) (./chapters/introducao.tex Excluding 'comment' comment.
-<images/intro_fig_1.png, id=227, 1656.1875pt x 604.2575pt>
+<images/intro_fig_1.png, id=234, 1656.1875pt x 604.2575pt>
 File: images/intro_fig_1.png Graphic file (type png)
 <use images/intro_fig_1.png>
 Package pdftex.def Info: images/intro_fig_1.png  used on input line 25.
 (pdftex.def)             Requested size: 364.19667pt x 132.87251pt.
-<images/intro_fig_2.png, id=228, 1620.0525pt x 575.14874pt>
+<images/intro_fig_2.png, id=235, 1620.0525pt x 575.14874pt>
 File: images/intro_fig_2.png Graphic file (type png)
 <use images/intro_fig_2.png>
 Package pdftex.def Info: images/intro_fig_2.png  used on input line 33.
@@ -830,49 +830,56 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 75
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [4]) (./chapters/metodologia.tex [5] [6]) (./chapters/teorica/teorica.tex [7] (./chapters/teorica/sections/sistemas_distri_internet.tex Excluding 'comment' comment. [8]) (./chapters/teorica/sections/linguagens_prog.tex [9]) (./chapters/teorica/sections/kotlin.tex) (./chapters/teorica/sections/java.tex [10]) (./chapters/teorica/sections/modelo_client_servidor.tex [11] (./chapters/teorica/sections/p2p.tex)) (./chapters/teorica/sections/offline_first.tex) [12] (./chapters/teorica/sections/cap.tex Excluding 'comment' comment. [13]
-<images/CAP.png, id=397, 1407.2575pt x 1126.2075pt>
+<images/CAP.png, id=404, 1407.2575pt x 1126.2075pt>
 File: images/CAP.png Graphic file (type png)
 <use images/CAP.png>
 Package pdftex.def Info: images/CAP.png  used on input line 29.
 (pdftex.def)             Requested size: 409.71692pt x 327.88066pt.
 ) (./chapters/teorica/sections/crdt.tex [14 <./images/CAP.png (PNG copy)>]) [15] (./chapters/teorica/sections/vetore_versao.tex) (./chapters/teorica/sections/sec.tex [16]
-<images/or_set.png, id=453, 1365.1pt x 963.6pt>
+<images/or_set.png, id=460, 1365.1pt x 963.6pt>
 File: images/or_set.png Graphic file (type png)
 <use images/or_set.png>
 Package pdftex.def Info: images/or_set.png  used on input line 9.
 (pdftex.def)             Requested size: 364.19667pt x 257.07307pt.
  [17 <./images/or_set.png>]
-<images/text_edit.png, id=459, 1365.1pt x 1043.9pt>
+<images/text_edit.png, id=466, 1365.1pt x 1043.9pt>
 File: images/text_edit.png Graphic file (type png)
 <use images/text_edit.png>
 Package pdftex.def Info: images/text_edit.png  used on input line 18.
 (pdftex.def)             Requested size: 364.19667pt x 278.49582pt.
-) (./chapters/teorica/sections/room.tex) [18 <./images/text_edit.png>] (./chapters/teorica/sections/docker.tex) Excluding 'comment' comment. [19]) (./chapters/discussao.tex [20] [21] [22]) [23]
+) (./chapters/teorica/sections/room.tex) [18 <./images/text_edit.png>] (./chapters/teorica/sections/docker.tex) Excluding 'comment' comment. [19]) (./chapters/discussao.tex [20] [21] [22] [23]
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 72.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 72.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 72.
+) [24]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 103.
  (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2022/07/10 v2.5l Standard LaTeX font definitions
-) [24
+) [25
 
-] [25] [26] [27] [28] (build/main.aux)
+] [26] [27] [28] [29] (build/main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 7F0230D29DC591E368139D3DC7A96C94;5920.
+(rerunfilecheck)             Checksum: A0555B05277FA8F5292C950994DB2393;6003.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 20080 strings out of 476091
- 363125 string characters out of 5794081
- 1865330 words of memory out of 5000000
- 39977 multiletter control sequences out of 15000+600000
- 551314 words of font info for 74 fonts, out of 8000000 for 9000
+ 20112 strings out of 476091
+ 363603 string characters out of 5794081
+ 1866330 words of memory out of 5000000
+ 40003 multiletter control sequences out of 15000+600000
+ 567691 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  77i,12n,91p,1937b,4291s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texmf/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on build/main.pdf (39 pages, 1784721 bytes).
+Output written on build/main.pdf (40 pages, 1786455 bytes).
 PDF statistics:
- 622 PDF objects out of 1000 (max. 8388607)
- 558 compressed objects within 6 object streams
- 122 named destinations out of 1000 (max. 500000)
- 263 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 634 PDF objects out of 1000 (max. 8388607)
+ 569 compressed objects within 6 object streams
+ 125 named destinations out of 1000 (max. 500000)
+ 271 words of extra memory for PDF output out of 10000 (max. 10000000)
 

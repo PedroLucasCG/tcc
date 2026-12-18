@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber build/main"] 1796840157 "build/main.bcf" "build/main.bbl" "build/main" 1797018858 0
+["biber build/main"] 1797606294 "build/main.bcf" "build/main.bbl" "build/main" 1797606685 0
   "./bibtex/refs.bib" 1780251995 22293 946ff1e867527717422239e090670229 ""
-  "build/main.bcf" 1797018858 117142 11cfdac6f58b564e9b43d2fdf9e4a23c "pdflatex"
+  "build/main.bcf" 1797606685 117142 11cfdac6f58b564e9b43d2fdf9e4a23c "pdflatex"
   (generated)
   "build/main.bbl"
   "build/main.blg"
   (rewritten before read)
-["pdflatex"] 1797018855 "main.tex" "build/main.pdf" "main" 1797018858 0
+["pdflatex"] 1797606682 "main.tex" "build/main.pdf" "main" 1797606685 0
   "/etc/texmf/web2c/texmf.cnf" 1764768553 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -131,14 +131,14 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1681034085 39561 34c98e380bf7c7201ee6a7909aff625a ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1764768571 4623455 fa0568a71dd9a288d6c226ee477506c6 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1764768614 7880939 1da3996b291f4e64c55a6c83b1f007a5 ""
-  "build/main.aux" 1797018858 22224 cd7292de9a2abc50d386ca0fb7e746b1 "pdflatex"
-  "build/main.bbl" 1796840158 78500 b38ac0195e23d8bd0b879120efe61b97 "biber build/main"
-  "build/main.lof" 1797018858 6846 2250046b4f2d00354e844a13eb5e579b "pdflatex"
-  "build/main.lot" 1797018858 6371 2e7165058396424293b3e6a0eb35e270 "pdflatex"
-  "build/main.out" 1797018858 5920 7f0230d29dc591e368139d3dc7a96c94 "pdflatex"
-  "build/main.run.xml" 1797018858 2409 c334eda8cb291beb2a8d755f0859f7c8 "pdflatex"
-  "build/main.toc" 1797018858 9065 01aa812f7fb8fbc483c9be80a9817bc9 "pdflatex"
-  "chapters/discussao.tex" 1797018847 8193 96bdfe4fb2e40e60d82552f6325ee72e ""
+  "build/main.aux" 1797606685 22615 4b60ef6e377144a8795c0ec1b124c4e7 "pdflatex"
+  "build/main.bbl" 1797606295 78500 b38ac0195e23d8bd0b879120efe61b97 "biber build/main"
+  "build/main.lof" 1797606685 6846 2250046b4f2d00354e844a13eb5e579b "pdflatex"
+  "build/main.lot" 1797606685 6485 31eaada11130bb6382554302330dfcc5 "pdflatex"
+  "build/main.out" 1797606685 6003 a0555b05277fa8f5292c950994db2393 "pdflatex"
+  "build/main.run.xml" 1797606685 2409 c334eda8cb291beb2a8d755f0859f7c8 "pdflatex"
+  "build/main.toc" 1797606685 9155 eacdb5edfca88c615bb06daaa77e0f6d "pdflatex"
+  "chapters/discussao.tex" 1797606682 9912 e19a58eb48581f44c23f7158d137f9c9 ""
   "chapters/introducao.tex" 1781253790 12139 0dda7691f82b960f34c5e019ecd92914 ""
   "chapters/metodologia.tex" 1781253806 5309 3391192d1cd1c57dc9065e7fb1b5e15f ""
   "chapters/teorica/sections/cap.tex" 1781255415 3977 fc3de1f1cdec236d3421b3d1622fd742 ""
