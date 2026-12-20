@@ -111,7 +111,7 @@ Com o conflito notado na atualização no instante 5000 ms, pode-se observar com
     {\footnotesize Fonte: Elaborado pelo autor.\par}
 \end{table}
 
-Como é possível notar, o estado com o valor "m" foi transmitidos para os membros da rede \en{peer-c} e \en{peer-e}; porém o estado com valor "s" não foi repassado. Para analisar melhor nota-se o seguinte psudo código que representa o método de resolução de conflito implementado por \en{LWW}.
+Como é possível notar, o estado com o valor "m" foi transmitidos para os membros da rede \en{peer-c} e \en{peer-e}; porém o estado com valor "s" não foi repassado. Para analisar melhor nota-se o seguinte pseudo-código (Algoritmo \ref{alg:lww-conflict-resolver}) que representa o método de resolução de conflito implementado por \en{LWW}.
 
 \begin{algorithm}[htbp]
     \caption{Resolução de conflitos utilizando Last-Write-Wins}
@@ -128,7 +128,7 @@ Como é possível notar, o estado com o valor "m" foi transmitidos para os membr
             \State \Return $L$
         \EndIf
 
-        \If{$R.nodeId > L.nodeId$}
+        \If{$R.qtdCaracteres \leq L.qtdCaracteres$}
             \State \Return $R$
         \EndIf
 
@@ -138,3 +138,76 @@ Como é possível notar, o estado com o valor "m" foi transmitidos para os membr
     \vspace{0.2cm}
     {\centering\footnotesize Fonte: Elaborado pelo autor.\par}
 \end{algorithm}
+
+A última condicional é a reponsável por decidir qual atualização vai ser persistida em caso de conflito. Essa estratégia não manipula a mensagem minuciosamente, verifica apenas qual das mensagens é a que deve ser persistida, isso implica em perca de informação de atualizações descartadas em caso de conflito. Nessa implementação, a condicional persiste a réplica com menor números de caracteres, isso foi realizado arbitrariamente para que fosse possível observar o comportamento com mais clareza.
+
+Assim, nota-se que o motivo do estado com valor "s" não ter atingido o \en{peer-a} foi pelo tamanho da mensagem, visto que a atualização "ms" possui mais caracteres que a cópia local "m". A atualização chegou ao \en{peer-e} pois nele não houve conflito de versões. Por fim, a atualização foi computada no \en{peer-c}, pois foi o local onde foi criada.
+
+Outro momento importante para análise é quando há conexão e reconexão de pares. Ou seja, quando há partição de rede e atualizações ocorrem de maneira isolada entre si. Desse modo, existe o seguinte cenário: os pares analisados até o momento estão na rede \en{net-a} por isso sua atualizações são comunicadas. Existem mais duas redes, \en{net-b} com os pares \en{peer-b} e \en{peer-d} e \en{net-c} com apenas \en{peer-f}. Nesta parte de testes usa-se a \en{net-c} com o \en{peer-f} para ser a ponte entre a \en{net-a} e \en{net-b}, assim pode-se simular cenários de partição de rede. Desse modo, analisa-se a Tabela \ref{tab:eventos-reconexao} e a Tabela \ref{tab:eventos-reconexao-segunda-rede}. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eventos de sincronização após a reconexão da rede \en{net-a} e \en{net-c}}
+    \label{tab:eventos-reconexao}
+
+    \begin{tabular}{r l c l}
+        \toprule
+        Tempo (ms) & Peer & Estado & Evento \\
+        \midrule
+        87239 & peer-e & mia & Recebimento \\
+        87240 & peer-a & mia & Recebimento \\
+        87240 & peer-c & mi  & Recebimento \\
+        87241 & peer-e & mi  & Recebimento \\
+        87243 & peer-a & mia & Recebimento \\
+        87243 & peer-c & mia & Recebimento \\
+        87245 & peer-f & mia & Recebimento \\
+        87246 & peer-f & mi  & Recebimento \\
+        87248 & peer-f & mia & Recebimento \\
+        87444 & peer-a & mia & Recebimento \\
+        87444 & peer-c & mia & Recebimento \\
+        87444 & peer-e & mia & Recebimento \\
+        87834 & peer-e & mia & Recebimento \\
+        87835 & peer-a & mia & Recebimento \\
+        87835 & peer-c & mia & Recebimento \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eventos de sincronização após a reconexão da rede \en{net-c} com \en{net-b}}
+    \label{tab:eventos-reconexao-segunda-rede}
+
+    \begin{tabular}{r l c l}
+        \toprule
+        Tempo (ms) & Peer & Estado & Evento \\
+        \midrule
+        96240 & peer-f & uc & Recebimento \\
+        96241 & peer-d & uc & Recebimento \\
+        96241 & peer-f & uc & Recebimento \\
+        96242 & peer-b & uc & Recebimento \\
+        96667 & peer-a & uc & Recebimento \\
+        96667 & peer-b & uc & Recebimento \\
+        96667 & peer-c & uc & Recebimento \\
+        96667 & peer-d & uc & Recebimento \\
+        96667 & peer-e & uc & Recebimento \\
+        97088 & peer-a & uc & Recebimento \\
+        97088 & peer-d & uc & Recebimento \\
+        97089 & peer-c & uc & Recebimento \\
+        97089 & peer-e & uc & Recebimento \\
+        97090 & peer-b & uc & Recebimento \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+Ao realizar a observação nota-se que os dados saem da primeira rede conectada, passam pela rede \en{net-c} e terminam realizando as operações de convergência de estado com a última rede. O motivo das redes estarem sendo referenciadas como primeira e última é pelo fato de como o \en{middleware} foi implementado, a convergência das réplicas é feita pelo o horário da última atualização, desse modo, dependendo da ordem que é feita a reconexão, a última réplica a ser retransmitida é sempre a mais recente e logo a que persiste, isso pode ser notado pelo fato dos valores na Tabela \ref{tab:eventos-reconexao-segunda-rede} de todos os pares serem os eventos propagados na \en{net-b}.
+
+\subsubsection{Vetores de versão}
+
+Para os vetores de versão 
