@@ -132,6 +132,13 @@
 \contentsline {table}{\numberline {3}{\ignorespaces Eventos de sincronização entre os pares}}{25}{table.3}%
 \contentsline {table}{\numberline {4}{\ignorespaces Eventos de sincronização após a reconexão da rede \textit {net-a} e \textit {net-c}}}{26}{table.4}%
 \contentsline {table}{\numberline {5}{\ignorespaces Eventos de sincronização após a reconexão da rede \textit {net-c} com \textit {net-b}}}{27}{table.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Cenário de teste com atualizações concorrentes}}{27}{table.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Eventos de sincronização durante a partição da rede}}{28}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Evolução dos vetores de versão durante a partição da rede}}{28}{table.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Eventos de sincronização após a reconexão dos pares}}{29}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Cenário de teste de inserções concorrentes utilizando CRDT}}{30}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Eventos de sincronização CRDT durante a partição da rede}}{32}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Eventos de sincronização CRDT após a reconexão dos pares}}{32}{table.12}%
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 

@@ -210,4 +210,272 @@ Ao realizar a observação nota-se que os dados saem da primeira rede conectada,
 
 \subsubsection{Vetores de versão}
 
-Para os vetores de versão 
+Na Tabela \ref{tab:cenario-atualizacoes-concorrentes} consta o roteiro dos testes para vetores de versão. Os pares \en{peer-a} e \en{peer-c} fazem parte da \en{net-a} e \en{peer-b} faz parte da \en{net-b}. Desse modo, as atualizações ocorrem de maneira isolada nas duas redes de modo a causar conflito.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Cenário de teste com atualizações concorrentes}
+    \label{tab:cenario-atualizacoes-concorrentes}
+
+    \begin{tabular}{r l l c}
+        \toprule
+        Tempo (ms) & Peer & UUID & Valor \\
+        \midrule
+        5000  & peer-a & 550e8400-e29b-41d4-a716-446655440000 & A \\
+        10000 & peer-c & 550e8400-e29b-41d4-a716-446655440000 & B \\
+        12000 & peer-b & 550e8400-e29b-41d4-a716-446655440000 & C \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+Nas Tabela \ref{tab:vv-eventos-particao} observa-se a propagação das atualizações em cada rede. Com a reconexão das redes através da rede \en{net-c}, nota-se na Tabela \ref{tab:vv-eventos-reconexao} os eventos de propagação dos estados de cada par.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eventos de sincronização durante a partição da rede}
+    \label{tab:vv-eventos-particao}
+
+    \begin{tabular}{r l c l}
+        \toprule
+        Tempo (ms) & Peer & Estado & Evento \\
+        \midrule
+        5600  & peer-a & A  & Envio \\
+        5604  & peer-c & A  & Recebimento \\
+        5605  & peer-e & A  & Recebimento \\
+        10238 & peer-b & C  & Envio \\
+        10244 & peer-d & C  & Recebimento \\
+        10947 & peer-c & AB & Envio \\
+        10949 & peer-e & AB & Recebimento \\
+        10950 & peer-a & AB & Recebimento \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+Para entender como o conflito acontece é necessário analisar como vetores de versão detectam conflito. Na Tabela \ref{tab:evolucao-vetores-versao} é possível analisar o estado das versões em cada par.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Evolução dos vetores de versão durante a partição da rede}
+    \label{tab:evolucao-vetores-versao}
+
+    \begin{tabular}{l c c}
+        \toprule
+        Operação & Estado & Vetor de versão (\en{peer-a}, \en{peer-c}, \en{peer-b}) \\
+        \midrule
+        Inserção inicial por peer-a    & A  & $(1,0,0)$ \\
+        Modificação por peer-c         & AB & $(1,0,1)$ \\
+        Inserção independente por peer-b & C & $(0,1,0)$ \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+O conflito notado ocorre devido a atualização que ocorre no \en{peer-c} que não possui as atualizações dos pares da \en{net-a}. No momento de reconexão notado na Tabela \ref{tab:vv-eventos-reconexao} é observável que a versão persistente é o estado propagado na \en{net-b}. Isso ocorre porque a última atualização foi realizada pelo \en{peer-b}. O Algoritimo \ref{alg:vv-conflict-resolver} exibe como esse conflito é resolvido.
+
+\begin{algorithm}[htbp]
+    \caption{Resolução de conflitos utilizando vetores de versão}
+    \label{alg:vv-conflict-resolver}
+
+    \begin{algorithmic}[1]
+        \Require Registro local $L$, Registro recebido $R$
+        \Ensure Registro resultante da resolução de conflitos
+
+        \State $relacao \gets CompararVetores(L, R)$
+
+        \If{$relacao = BEFORE$}
+            \State $resultado \gets R$
+        \ElsIf{$relacao = AFTER \lor relacao = EQUAL$}
+            \State $resultado \gets L$
+        \ElsIf{$relacao = CONCURRENT$}
+            \If{$L.updatedAt > R.updatedAt$}
+                \State $resultado \gets L$
+            \Else
+                \State $resultado \gets R$
+            \EndIf
+        \EndIf
+
+        \State $MesclarVetores(resultado, R)$
+        \State \Return $resultado$
+
+    \end{algorithmic}
+
+    \vspace{0.2cm}
+    {\centering\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{algorithm}
+
+Na resolução de conflito (Algoritimo \ref{alg:vv-conflict-resolver}) existe uma lógica de resolução de conflito similiar à lógica de funcionamento da estratégia \en{LWW}. Vetores de versão não especificam uma maneira de resolução de conflito como as demais estratégias aqui usadas, apenas são um mecanismo para detectar conflito. Na implementação do \en{middleware} as duas estratégias apresentam o mesmo resultado, apesar do processo para chegar no resultado seja diferente, com vetores de versão apresentando maior versatilidade com a possibilidade de alterar o modo que os conflitos são resolvidos e as réplicas encontram coesão de estado.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eventos de sincronização após a reconexão dos pares}
+    \label{tab:vv-eventos-reconexao}
+
+    \begin{tabular}{r l c l}
+        \toprule
+        Tempo (ms) & Peer & Estado & Evento \\
+        \midrule
+        65918 & peer-a & AB & Recebimento \\
+        65918 & peer-e & AB & Recebimento \\
+        65920 & peer-a & AB & Recebimento \\
+        65920 & peer-c & AB & Recebimento \\
+        65920 & peer-e & AB & Recebimento \\
+        65921 & peer-c & AB & Recebimento \\
+        65935 & peer-f & AB & Recebimento \\
+        65938 & peer-f & AB & Recebimento \\
+        65939 & peer-f & AB & Recebimento \\
+        66466 & peer-a & AB & Recebimento \\
+        66466 & peer-c & AB & Recebimento \\
+        66466 & peer-e & AB & Recebimento \\
+        66637 & peer-a & AB & Recebimento \\
+        66637 & peer-c & AB & Recebimento \\
+        66637 & peer-e & AB & Recebimento \\
+        66806 & peer-a & AB & Recebimento \\
+        66806 & peer-c & AB & Recebimento \\
+        66806 & peer-e & AB & Recebimento \\
+        \midrule
+        77919 & peer-f & C  & Recebimento \\
+        77920 & peer-f & C  & Recebimento \\
+        77922 & peer-d & C  & Recebimento \\
+        77923 & peer-b & C  & Recebimento \\
+        78108 & peer-a & C  & Recebimento \\
+        78108 & peer-b & C  & Recebimento \\
+        78108 & peer-c & C  & Recebimento \\
+        78108 & peer-d & C  & Recebimento \\
+        78108 & peer-e & C  & Recebimento \\
+        78287 & peer-a & C  & Recebimento \\
+        78288 & peer-b & C  & Recebimento \\
+        78288 & peer-c & C  & Recebimento \\
+        78288 & peer-d & C  & Recebimento \\
+        78288 & peer-e & C  & Recebimento \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+\subsubsection{\en{CRDT}}
+
+\en{CRDT} é o método mais completo e complexo. \en{CRDT} possui dois modos de implementação, o adotado pelo \en{middleware} foi a \en{CmRDT} (baseado em operações). Essa complexidade é refletida nas possibilidades no momento de convergência de réplicas. É notável a evolução das estratégias até esse ponto: \en{LWW} não detecta conflito apenas escolhe baseando-se em um parâmetro qual réplica deve ser persistida, vetores de versão detectam conflito mas não possui uma espeficicação para a resolução de conflito. A \en{CmRDT} indentifica conflito mantendo um histórico de versão assim como vetores de versão e reconstrói o estado a partir desse histórico.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Cenário de teste de inserções concorrentes utilizando CRDT}
+    \label{tab:crdt-insercoes-concorrentes}
+
+    \begin{tabular}{r l l c c c}
+        \toprule
+        Tempo (ms) & Peer & UUID & Valor & Posição \\
+        \midrule
+        5000  & peer-a & 550e8400-e29b-41d4-a716-446655440000 & o & 0 \\
+        10000 & peer-a & 550e8400-e29b-41d4-a716-446655440000 & i & 1 \\
+        10000 & peer-b & 550e8400-e29b-41d4-a716-446655440000 & l & 0 \\
+        15000 & peer-c & 550e8400-e29b-41d4-a716-446655440000 & ! & 2 \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+Na Tabela \ref{tab:crdt-insercoes-concorrentes} é descrito o roteiro de atualizações, percebe-se que esta possui um campo diferente das demais: posição. A implementação do \en{middleware} da estratégia possibilita a inserção de caracteres em pontos especificos do valor do estado, isso implica em um estado convergente com menos perda de dados no momento de resolução de conflitos.
+
+\en{CRDT}, do modo como foi implementada, envia pela rede um mapa similiar ao mapa de versão da estratégia vetores de versão. Nesse mapa consta a operação que está sendo realizada (inserção ou deleção) e o valor dessa operação, usualmente um caractere que compõe a mensagem e o índice de onde na mensagem a operação foi efetuada. Percebe-se a complexidade necessária para realizar a implementação da estratégia. Outro componente que se destaca é o interpretador de \en{CRDT}, esse interpretador ler todos os estados da mensagem presentes no mapa e constrói uma mensagem resultante de todas as operações. 
+
+\begin{algorithm}[htbp]
+    \caption{Ordenação determinística das operações CRDT}
+    \label{alg:crdt-operation-order}
+
+    \begin{algorithmic}[1]
+        \Require Operações CRDT $A$ e $B$
+        \Ensure Resultado da comparação entre as operações
+
+        \If{$A.indiceConteudo \neq B.indiceConteudo$}
+            \State \Return $Comparar(A.indiceConteudo, B.indiceConteudo)$
+        \EndIf
+
+        \If{$A.contador \neq B.contador$}
+            \State \Return $Comparar(B.countador, A.contador)$
+        \EndIf
+
+        \If{$A.idendificadorDePar \neq B.identificadorDePar$}
+            \State \Return $Comparar(A.identificadorDePar, B.identificadorDePar)$
+        \EndIf
+
+        \State \Return $Comparar(A.identificadorDaOperacao, B.identificadorDaOperacao)$
+
+    \end{algorithmic}
+
+    \vspace{0.2cm}
+    {\centering\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{algorithm}
+
+No Algoritimo \ref{alg:crdt-operation-order} consta os critérios usados na implementação para definir qual a ordem das operações onde é levado em consideração, principalmente, o indíce onde feita a operação no conteúdo da mensagem e o contador de cada operação, quanto maior o contador maior a recência da operação. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eventos de sincronização CRDT durante a partição da rede}
+    \label{tab:crdt-eventos-particao}
+
+    \begin{tabular}{r l c l}
+        \toprule
+        Tempo (ms) & Peer & Estado & Evento \\
+        \midrule
+        5600  & peer-a & o   & Envio \\
+        5605  & peer-c & o   & Recebimento \\
+        5606  & peer-e & o   & Recebimento \\
+        \midrule
+        10408 & peer-b & l   & Envio \\
+        10414 & peer-d & l   & Recebimento \\
+        10600 & peer-a & oi  & Envio \\
+        10601 & peer-e & oi  & Recebimento \\
+        10606 & peer-c & oi  & Recebimento \\
+        \midrule
+        15767 & peer-c & oi! & Envio \\
+        15767 & peer-e & oi! & Recebimento \\
+        15770 & peer-a & oi! & Recebimento \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
+
+A Tabela \ref{tab:crdt-eventos-particao} descreve os eventos sendo propagados pelas redes enquanto isoladas entre si, a primeira e terceira seção se refere a rede \en{net-a} e a segunda seção a \en{net-b}. A Tabela \ref{tab:crdt-eventos-reconexao} descreve resumidamentamente, por sua vez, os eventos após a reconexão das redes, do mesmo modo que ocorreu com nas demais estratégias, os eventos repetidos foram excluídos da tabela.  
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eventos de sincronização CRDT após a reconexão dos pares}
+    \label{tab:crdt-eventos-reconexao}
+
+    \begin{tabular}{r l c l}
+        \toprule
+        Tempo (ms) & Peer & Estado & Evento \\
+        \midrule
+        128932 & peer-a & oi!  & Recebimento \\
+        128932 & peer-c & oi!  & Recebimento \\
+        128933 & peer-e & oi!  & Recebimento \\
+        128956 & peer-f & oi!  & Recebimento \\
+        \midrule
+        140934 & peer-f & loi! & Recebimento \\
+        140936 & peer-b & l    & Recebimento \\
+        140936 & peer-d & l    & Recebimento \\
+        141105 & peer-c & loi! & Recebimento \\
+        141105 & peer-d & loi! & Recebimento \\
+        141106 & peer-a & loi! & Recebimento \\
+        141106 & peer-b & loi! & Recebimento \\
+        141106 & peer-e & loi! & Recebimento \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    {\footnotesize Fonte: Elaborado pelo autor.\par}
+\end{table}
